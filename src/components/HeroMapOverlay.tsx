@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { TranslationKeys } from '@/i18n/translations';
+import { useLanguage } from '@/context/LanguageContext';
 
 type HeroMap = TranslationKeys['home']['heroMap'];
 type Pos = { top: number; left: number };
@@ -30,7 +31,11 @@ export const DEFAULT_POS: PosMap = {
   countryUz: { top: 24.52, left: 70.88 },
   countryTj: { top: 24.56, left: 85.95 },
   guliston: { top: 84.88, left: 63.16 },
+  holo3d: { top: 36.5, left: 43.2 },
 };
+
+// Opens the standalone interactive 3D master plan (served from /public).
+const HOLO_3D_URL = '/3d/miz/index.html';
 
 const HREF: Record<string, string | undefined> = {
   oybek: '/oybek-ftz',
@@ -39,6 +44,7 @@ const HREF: Record<string, string | undefined> = {
 };
 
 export default function HeroMapOverlay({ m }: { m: HeroMap }) {
+  const { language: lang } = useLanguage();
   const [editing, setEditing] = useState(false);
   const [pos, setPos] = useState<PosMap>(DEFAULT_POS);
   const [scale, setScale] = useState(1);
@@ -239,6 +245,17 @@ export default function HeroMapOverlay({ m }: { m: HeroMap }) {
         <div className="text-gray-300 text-base xl:text-lg">↓ {m.gulistonDist}</div>
       </div>
     ),
+    holo3d: (
+      <div className="holo3d" aria-hidden="true">
+        <div className="holo3d-float">
+          <div className="holo3d-text">3D</div>
+          <div className="holo3d-ring" />
+          <div className="holo3d-ring holo3d-ring--2" />
+        </div>
+        <div className="holo3d-beam" />
+        <div className="holo3d-base" />
+      </div>
+    ),
   };
 
   const ids = Object.keys(inner);
@@ -292,6 +309,22 @@ export default function HeroMapOverlay({ m }: { m: HeroMap }) {
             >
               {content}
             </div>
+          );
+        }
+
+        if (id === 'holo3d') {
+          return (
+            <a
+              key={id}
+              href={`${HOLO_3D_URL}?lang=${lang}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${m.sezName} 3D`}
+              className="absolute pointer-events-auto transition-transform hover:scale-[1.06]"
+              style={wrapperStyle}
+            >
+              {inner[id]}
+            </a>
           );
         }
 

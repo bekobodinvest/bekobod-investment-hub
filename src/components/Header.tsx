@@ -10,6 +10,26 @@ import { Language } from '@/i18n/translations';
 const E_AUCTION_URL =
   'https://e-auksion.uz/lots?group=6&index=1&page=1&address=&lt=0&at=0&order=0&q=&hashtag=&region=2&area=19';
 
+const MIZ_3D_URL = '/3d/miz/index.html';
+
+function Btn3D({ mobile = false, label, lang }: { mobile?: boolean; label: string; lang: string }) {
+  return (
+    <a
+      href={`${MIZ_3D_URL}?lang=${lang}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${label} 3D`}
+      title={`${label} — 3D`}
+      className={`btn-3d inline-flex items-center justify-center gap-1.5 rounded-lg font-extrabold text-sm text-white bg-gradient-to-br from-[#4a9c4e] to-[#2f7a8c] shadow-[0_0_14px_rgba(74,156,78,0.55)] hover:shadow-[0_0_22px_rgba(74,156,78,0.85)] transition-shadow duration-200 ${
+        mobile ? 'px-4 py-3 rounded-xl' : 'px-3 py-2 mx-1'
+      }`}
+    >
+      <span className="btn-3d-cube tracking-wide">3D</span>
+      {mobile && <span className="font-medium">{label}</span>}
+    </a>
+  );
+}
+
 const languages: { code: Language; label: string }[] = [
   { code: 'uz', label: 'UZ' },
   { code: 'ru', label: 'RU' },
@@ -72,8 +92,9 @@ export default function Header() {
         {/* Desktop Nav */}
         <nav className="hidden xl:flex items-center gap-1">
           {navLinks.map((link) => (
+            <span key={link.href} className="contents">
+            {link.href === '/sez' && <Btn3D label={t.nav.sez} lang={language} />}
             <Link
-              key={link.href}
               href={link.href}
               className={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 whitespace-nowrap ${
                 isActive(link.href)
@@ -83,6 +104,8 @@ export default function Header() {
             >
               {link.label}
             </Link>
+            
+            </span>
           ))}
         </nav>
 
@@ -174,8 +197,9 @@ export default function Header() {
         <div className="xl:hidden bg-[#111b30] border-t border-white/10 mt-3">
           <div className="container-custom py-4 flex flex-col gap-1">
             {navLinks.map((link) => (
+              <span key={link.href} className="contents">
+              {link.href === '/sez' && <Btn3D mobile label={t.nav.sez} lang={language} />}
               <Link
-                key={link.href}
                 href={link.href}
                 className={`px-4 py-3 rounded-xl text-sm font-medium transition-all ${
                   isActive(link.href)
@@ -185,6 +209,8 @@ export default function Header() {
               >
                 {link.label}
               </Link>
+              
+              </span>
             ))}
             <a
               href={E_AUCTION_URL}

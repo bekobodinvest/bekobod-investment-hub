@@ -374,3 +374,68 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .partners-marquee-track { animation: none; }
 }
+
+/* 3D master-plan nav button: spinning "3D" badge */
+.btn-3d { perspective: 400px; }
+.btn-3d-cube {
+  display: inline-block;
+  transform-style: preserve-3d;
+  animation: spin3d 3.2s linear infinite;
+}
+@keyframes spin3d {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(360deg); }
+}
+.btn-3d:hover .btn-3d-cube { animation-duration: 1.2s; }
+@media (prefers-reduced-motion: reduce) {
+  .btn-3d-cube { animation: none; }
+}
+
+/* Hero map: holographic "3D" projector between SEZ and Oybek */
+.holo3d { position: relative; width: 170px; height: 200px; perspective: 600px; }
+.holo3d-float {
+  position: absolute; left: 50%; top: 0; width: 150px; height: 120px;
+  transform: translateX(-50%); transform-style: preserve-3d;
+  animation: holoFloat 3s ease-in-out infinite;
+}
+.holo3d-text {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 78px; font-weight: 900; letter-spacing: 2px; color: rgba(160, 245, 255, 0.92);
+  text-shadow: 0 0 6px #00e5ff, 0 0 18px #00e5ff, 0 0 38px rgba(0, 229, 255, 0.7);
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.0) 0 3px, rgba(0,229,255,0.18) 3px 4px);
+  -webkit-background-clip: text; background-clip: text;
+  animation: holoSpin 4s linear infinite, holoFlicker 5s steps(1) infinite;
+  transform-style: preserve-3d;
+}
+.holo3d-ring {
+  position: absolute; left: 50%; top: 50%; width: 140px; height: 140px; margin: -70px 0 0 -70px;
+  border-radius: 50%; border: 2px solid rgba(0, 229, 255, 0.55);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.6), inset 0 0 12px rgba(0, 229, 255, 0.35);
+  transform: rotateX(72deg); animation: holoRing 6s linear infinite;
+}
+.holo3d-ring--2 { width: 110px; height: 110px; margin: -55px 0 0 -55px; border-style: dashed; animation-direction: reverse; animation-duration: 4s; }
+.holo3d-beam {
+  position: absolute; left: 50%; bottom: 8px; width: 150px; height: 120px; transform: translateX(-50%);
+  background: linear-gradient(to top, rgba(0, 229, 255, 0.45), rgba(0, 229, 255, 0));
+  clip-path: polygon(42% 100%, 58% 100%, 100% 0, 0 0);
+  filter: blur(2px); animation: holoBeam 2.4s ease-in-out infinite;
+}
+.holo3d-base {
+  position: absolute; left: 50%; bottom: 0; width: 70px; height: 18px; transform: translateX(-50%);
+  border-radius: 50%; background: radial-gradient(ellipse, #b9f6ff 0%, #00e5ff 35%, rgba(0,229,255,0) 72%);
+  box-shadow: 0 0 22px 6px rgba(0, 229, 255, 0.6);
+}
+.holo3d-caption {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); white-space: nowrap;
+  font-size: 15px; font-weight: 700; letter-spacing: 1px; color: #fff;
+  padding: 2px 12px; border-radius: 999px; background: rgba(11, 24, 48, 0.6);
+  border: 1px solid rgba(0, 229, 255, 0.8); box-shadow: 0 0 12px rgba(0, 229, 255, 0.55);
+}
+@keyframes holoSpin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+@keyframes holoFloat { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-8px); } }
+@keyframes holoRing { from { transform: rotateX(72deg) rotateZ(0deg); } to { transform: rotateX(72deg) rotateZ(360deg); } }
+@keyframes holoBeam { 0%,100% { opacity: 0.75; } 50% { opacity: 1; } }
+@keyframes holoFlicker { 0%,100% { opacity: 1; } 47% { opacity: 1; } 48% { opacity: 0.55; } 49% { opacity: 1; } 82% { opacity: 0.8; } 83% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .holo3d-float, .holo3d-text, .holo3d-ring, .holo3d-beam { animation: none; }
+}
